@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Professional QR Code Generator with logo, colors, dark mode, and AdSense ready. Make money with your QR tool website.">
+    <meta name="keywords" content="QR Code Generator, Custom QR, Logo QR, Free QR Code">
+    <meta name="author" content="QR Tool">
+    <meta name="robots" content="index, follow">
+    <title>Pro QR Code Generator – Custom QR with Logo & Colors</title>
+    <!-- QuickChart API for reliable QR with logo support -->
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
+            transition: background 0.3s, color 0.2s;
+            padding: 20px;
+        }
+
+        body.dark {
+            background: #0f172a;
+            color: #e2e8f0;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Ad slots */
+        .ad-slot {
+            background: #f8fafc;
+            text-align: center;
+            padding: 16px;
+            margin: 20px 0;
+            border-radius: 24px;
+            border: 1px dashed #cbd5e1;
+        }
+        body.dark .ad-slot {
+            background: #1e293b;
+            border-color: #475569;
+        }
+        .ad-label {
+            font-size: 11px;
+            color: #64748b;
+            margin-bottom: 8px;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            background: white;
+            padding: 16px 24px;
+            border-radius: 60px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        body.dark header {
+            background: #1e293b;
+        }
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #1e293b, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        body.dark .logo h1 {
+            background: linear-gradient(135deg, #facc15, #3b82f6);
+            -webkit-background-clip: text;
+        }
+        .theme-btn {
+            background: #e2e8f0;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        body.dark .theme-btn {
+            background: #334155;
+            color: #facc15;
+        }
+
+        /* Main card */
+        .main-card {
+            background: white;
+            border-radius: 36px;
+            padding: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            margin: 20px 0;
+        }
+        body.dark .main-card {
+            background: #1e293b;
+        }
+
+        .two-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        /* Form styles */
+        .form-group {
+            margin-bottom: 24px;
+        }
+        label {
+            font-weight: 600;
+            display: block;
+            margin-bottom: 8px;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            font-size: 1rem;
+            background: white;
+        }
+        body.dark input, body.dark select, body.dark textarea {
+            background: #334155;
+            border-color: #475569;
+            color: #f1f5f9;
+        }
+        .color-row {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+        .color-row input[type="color"] {
+            width: 70px;
+            height: 50px;
+            padding: 4px;
+        }
+        button {
+            background: #0f172a;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        .btn-primary {
+            background: #3b82f6;
+        }
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+        .download-btn {
+            background: #10b981;
+            width: 100%;
+            margin-top: 16px;
+        }
+        .qr-preview {
+            text-align: center;
+            background: #f8fafc;
+            border-radius: 28px;
+            padding: 24px;
+        }
+        body.dark .qr-preview {
+            background: #0f172a;
+        }
+        #qrcodeCanvas {
+            max-width: 100%;
+            margin: 16px auto;
+            background: white;
+            border-radius: 20px;
+            padding: 12px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        }
+        canvas {
+            max-width: 100%;
+            height: auto;
+        }
+        .info-text {
+            font-size: 0.85rem;
+            color: #475569;
+            margin-top: 16px;
+        }
+        body.dark .info-text {
+            color: #94a3b8;
+        }
+
+        @media (max-width: 800px) {
+            .two-columns {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .main-card {
+                padding: 20px;
+            }
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <h1>✨ Pro QR Code Generator</h1>
+        </div>
+        <button class="theme-btn" id="themeToggle">🌙 डार्क मोड</button>
+    </header>
+
+    <!-- Top AdSense Slot -->
+    <div class="ad-slot">
+        <div class="ad-label">— विज्ञापन (AdSense) —</div>
+        <div style="background:#e2e8f0; height:90px; display:flex; align-items:center; justify-content:center; border-radius:16px;">📢 आपका Google AdSense बैनर (728x90)</div>
+    </div>
+
+    <!-- Main QR Generator Card -->
+    <div class="main-card">
+        <div class="two-columns">
+            <!-- Left: Controls -->
+            <div>
+                <div class="form-group">
+                    <label>🔗 URL / टेक्स्ट (अपनी वेबसाइट का लिंक डालें)</label>
+                    <textarea id="qrContent" rows="2" placeholder="https://yourwebsite.com या कोई भी टेक्स्ट...">https://example.com</textarea>
+                </div>
+                <div class="form-group">
+                    <label>📐 साइज़ (पिक्सल)</label>
+                    <input type="range" id="qrSize" min="150" max="500" value="280" step="10">
+                    <span id="sizeValue">280px</span>
+                </div>
+                <div class="form-group">
+                    <label>🎨 QR डॉट्स का रंग</label>
+                    <div class="color-row">
+                        <input type="color" id="fgColor" value="#000000">
+                        <span>काला / कोई भी रंग</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>⬜ बैकग्राउंड रंग</label>
+                    <div class="color-row">
+                        <input type="color" id="bgColor" value="#FFFFFF">
+                        <span>सफेद या पारदर्शी</span>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>🖼️ लोगो (QR के बीच में लगेगा)</label>
+                    <input type="file" id="logoUpload" accept="image/png, image/jpeg">
+                    <small>PNG / JPG (सुझाव: 100x100 px से कम)</small>
+                </div>
+                <button id="generateBtn" class="btn-primary">✨ QR कोड जनरेट करें</button>
+                <button id="downloadBtn" class="download-btn">💾 PNG डाउनलोड करें</button>
+            </div>
+
+            <!-- Right: QR Preview -->
+            <div class="qr-preview">
+                <h3>आपका QR कोड</h3>
+                <div id="qrcodeCanvas">
+                    <canvas id="qrCanvas" width="280" height="280"></canvas>
+                </div>
+                <div class="info-text">
+                    ✅ QR स्कैन करें → आपका लिंक खुलेगा<br>
+                    🎨 रंग, साइज़, लोगो – सब कस्टमाइज़ करें
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Middle AdSense Slot -->
+    <div class="ad-slot">
+        <div class="ad-label">— Sponsored Links —</div>
+        <div style="background:#e2e8f0; height:250px; display:flex; align-items:center; justify-content:center; border-radius:16px;">📢 AdSense Display Ad (300x250)</div>
+    </div>
+
+    <!-- Features / Affiliate Products -->
+    <div class="main-card" style="margin-top: 0;">
+        <h3 style="text-align:center; margin-bottom:20px;">🔥 हमारे सुझाए गए प्रोडक्ट्स (Amazon Affiliate)</h3>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px,1fr)); gap:20px;">
+            <div style="background:#f1f5f9; border-radius:20px; padding:16px; text-align:center;">
+                <h4>📱 QR Scanner प्रिंटर</h4>
+                <p>बिजनेस के लिए बेस्ट</p>
+                <a href="#" style="background:#facc15; display:inline-block; padding:8px 20px; border-radius:40px; text-decoration:none; color:#0f172a; font-weight:bold;">Amazon पर देखें →</a>
+            </div>
+            <div style="background:#f1f5f9; border-radius:20px; padding:16px; text-align:center;">
+                <h4>💻 वेब डिजाइनिंग कोर्स</h4>
+                <p>सीखें और कमाएँ</p>
+                <a href="#" style="background:#facc15; display:inline-block; padding:8px 20px; border-radius:40px; text-decoration:none; color:#0f172a; font-weight:bold;">Amazon पर देखें →</a>
+            </div>
+        </div>
+    </div>
+
+    <footer style="text-align:center; padding:30px 0; color:#64748b;">
+        <p>© 2025 Pro QR Code Generator – कमाई के लिए AdSense और Affiliate लिंक लगाएँ</p>
+        <p>🔒 सुरक्षित, तेज़, मुफ्त | कोई डेटा सेव नहीं</p>
+    </footer>
+</div>
+
+<script>
+    // DOM elements
+    const qrContent = document.getElementById('qrContent');
+    const qrSize = document.getElementById('qrSize');
+    const sizeValue = document.getElementById('sizeValue');
+    const fgColor = document.getElementById('fgColor');
+    const bgColor = document.getElementById('bgColor');
+    const logoUpload = document.getElementById('logoUpload');
+    const generateBtn = document.getElementById('generateBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const canvas = document.getElementById('qrCanvas');
+
+    let currentCanvas = null;
+
+    // Update size display
+    qrSize.addEventListener('input', () => {
+        sizeValue.innerText = qrSize.value + 'px';
+        generateQR();
+    });
+    fgColor.addEventListener('input', () => generateQR());
+    bgColor.addEventListener('input', () => generateQR());
+    qrContent.addEventListener('input', () => generateQR());
+    logoUpload.addEventListener('change', () => generateQR());
+
+    // Function to generate QR using QuickChart API (supports colors, logo)
+    async function generateQR() {
+        let text = qrContent.value.trim();
+        if (text === "") {
+            text = "https://example.com";
+        }
+        // Add https if missing
+        if (!text.startsWith("http://") && !text.startsWith("https://") && text.includes(".") && !text.includes(" ")) {
+            text = "https://" + text;
+        }
+
+        const size = parseInt(qrSize.value);
+        const darkColor = fgColor.value.substring(1);
+        const lightColor = bgColor.value.substring(1);
+
+        // QuickChart URL for basic QR
+        let qrUrl = `https://quickchart.io/qr?text=${encodeURIComponent(text)}&size=${size}&dark=${darkColor}&light=${lightColor}`;
+
+        // If logo is uploaded, we need to draw QR then overlay logo using canvas
+        const logoFile = logoUpload.files[0];
+        if (!logoFile) {
+            // No logo: simple QR via image
+            const img = new Image();
+            img.crossOrigin = "Anonymous";
+            img.onload = () => {
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, size, size);
+                currentCanvas = canvas;
+            };
+            img.src = qrUrl;
+        } else {
+            // With logo: first get QR as image, then draw logo on top
+            const img = new Image();
+            img.crossOrigin = "Anonymous";
+            img.onload = () => {
+                canvas.width = size;
+                canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, size, size);
+                // Draw logo
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const logoImg = new Image();
+                    logoImg.onload = () => {
+                        const logoSize = size * 0.2; // 20% of QR size
+                        const x = (size - logoSize) / 2;
+                        const y = (size - logoSize) / 2;
+                        ctx.drawImage(logoImg, x, y, logoSize, logoSize);
+                        // Optional border
+                        ctx.strokeStyle = lightColor === 'FFFFFF' ? '#fff' : '#' + lightColor;
+                        ctx.lineWidth = 4;
+                        ctx.strokeRect(x, y, logoSize, logoSize);
+                        currentCanvas = canvas;
+                    };
+                    logoImg.src = e.target.result;
+                };
+                reader.readAsDataURL(logoFile);
+            };
+            img.src = qrUrl;
+        }
+    }
+
+    // Download QR as PNG
+    function downloadQR() {
+        if (!currentCanvas) {
+            alert("पहले QR कोड जनरेट करें");
+            return;
+        }
+        const link = document.createElement('a');
+        link.download = 'qrcode.png';
+        link.href = currentCanvas.toDataURL('image/png');
+        link.click();
+    }
+
+    generateBtn.addEventListener('click', generateQR);
+    downloadBtn.addEventListener('click', downloadQR);
+
+    // Dark Mode
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        const isDark = document.body.classList.contains('dark');
+        themeToggle.textContent = isDark ? '☀️ लाइट मोड' : '🌙 डार्क मोड';
+    });
+
+    // Initial generation
+    window.addEventListener('DOMContentLoaded', () => {
+        generateQR();
+    });
+</script>
+</body>
+</html>
